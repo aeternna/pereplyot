@@ -8,6 +8,7 @@ if (form) {
   const emailInput = document.getElementById("email");
   const dateInput = document.getElementById("date");
   const guestsInput = document.getElementById("guests");
+  const messageInput = document.getElementById("message");
   const successBox = document.getElementById("form-success");
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -111,6 +112,21 @@ if (form) {
       " принята. Ответ придёт на " + emailInput.value.trim() + ".";
     successBox.hidden = false;
     form.reset();
+    updateCounter();
     dateInput.min = getTodayValue();
   });
+
+  // ===== Фича (Милана): счётчик символов в поле сообщения =====
+  // Показывает «сколько набрано / 300» и предупреждает у предела.
+  const counter = document.getElementById("message-counter");
+  const MESSAGE_LIMIT = 300;
+
+  function updateCounter() {
+    const length = messageInput.value.length;
+    counter.textContent = length + " / " + MESSAGE_LIMIT;
+    counter.classList.toggle("near-limit", length >= MESSAGE_LIMIT - 30);
+  }
+
+  messageInput.addEventListener("input", updateCounter);
+  updateCounter();
 }
