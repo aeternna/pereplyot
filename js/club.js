@@ -1,0 +1,58 @@
+// ===== Фича (Даулет): модальное окно с информацией об участнике =====
+// Клик по карточке участника открывает окно. Закрывается крестиком
+// и кликом по затемнённому фону.
+const memberInfo = {
+  aman: {
+    title: "Аман — главная страница",
+    text: "Отвечает за общее меню сайта и оформление. Бургер-меню открывается на телефоне, а тёмная тема запоминается между страницами."
+  },
+  turgun: {
+    title: "Тургун — страница книг",
+    text: "Собирает каталог из массива объектов: карточки создаются в JavaScript. Добавляет поиск, фильтр по жанру и сортировку по названию и году."
+  },
+  daulet: {
+    title: "Даулет — страница о клубе",
+    text: "Сделал окно с подробностями об участниках и блок вопросов, где открывается только один ответ за раз."
+  },
+  milana: {
+    title: "Милана — страница встреч",
+    text: "Проверяет форму записи без перезагрузки страницы: пустые поля, формат email, дата и число гостей. Ещё ведёт счётчик символов в сообщении."
+  }
+};
+
+const modal = document.getElementById("member-modal");
+const modalTitle = document.getElementById("modal-title");
+const modalText = document.getElementById("modal-text");
+const modalClose = modal ? modal.querySelector(".modal-close") : null;
+
+function openMemberModal(memberKey) {
+  const member = memberInfo[memberKey];
+  if (!modal || !member) {
+    return;
+  }
+
+  modalTitle.textContent = member.title;
+  modalText.textContent = member.text;
+  modal.hidden = false;
+  document.body.classList.add("modal-open");
+}
+
+function closeMemberModal() {
+  if (!modal || modal.hidden) {
+    return;
+  }
+
+  modal.hidden = true;
+  document.body.classList.remove("modal-open");
+}
+
+if (modal) {
+  document.querySelectorAll(".person").forEach((card) => {
+    card.addEventListener("click", () => {
+      openMemberModal(card.dataset.member);
+    });
+  });
+
+  modalClose.addEventListener("click", closeMemberModal);
+  modal.querySelector(".modal-backdrop").addEventListener("click", closeMemberModal);
+}
