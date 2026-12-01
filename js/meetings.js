@@ -83,6 +83,12 @@ if (form) {
     return true;
   }
 
+  // Проверка по одному полю при вводе, чтобы ошибка исчезала сразу.
+  nameInput.addEventListener("input", validateName);
+  emailInput.addEventListener("input", validateEmail);
+  dateInput.addEventListener("change", validateDate);
+  guestsInput.addEventListener("input", validateGuests);
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -93,6 +99,10 @@ if (form) {
 
     if (!(isNameValid && isEmailValid && isDateValid && isGuestsValid)) {
       successBox.hidden = true;
+      const firstInvalid = form.querySelector("input[aria-invalid='true']");
+      if (firstInvalid) {
+        firstInvalid.focus();
+      }
       return;
     }
 
