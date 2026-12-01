@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Книги — Переплёт</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/books.js" defer></script>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-row">
+      <a class="logo" href="index.html">Переплёт<span>книжный клуб</span></a>
+      <nav class="menu" id="main-menu" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="books.html" class="active" aria-current="page">Книги</a>
+        <a href="club.html">О клубе</a>
+        <a href="meetings.html">Встречи</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-text">Тёмная тема</span>
+        </button>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню">
+          <span class="burger-icon" aria-hidden="true">☰</span>
+          <span class="burger-text">Меню</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-title">
+      <p class="eyebrow">Наша библиотека</p>
+      <h1>Книги для обсуждения</h1>
+    </div>
+
+    <section class="container section book-section">
+      <h2>С чего начать</h2>
+      <div class="book-list">
+        <article class="book-row" id="prince">
+          <div class="cover">Маленький<br>принц</div>
+          <div>
+            <h3>Антуан де Сент-Экзюпери — «Маленький принц»</h3>
+            <p>Повесть-сказка о путешествии, дружбе и ответственности. Для первой встречи читаем главы 1–9.</p>
+            <p class="small">Вопрос: почему взрослые и дети по-разному смотрят на одни вещи?</p>
+          </div>
+        </article>
+        <article class="book-row" id="chekhov">
+          <div class="cover light-cover">Рассказы<br>Чехова</div>
+          <div>
+            <h3>Антон Чехов — «Хамелеон», «Толстый и тонкий»</h3>
+            <p>Две короткие истории о поведении людей. Сравним, как герои меняются во время разговора.</p>
+            <p class="small">Вопрос: в какой момент смешная сцена становится неловкой?</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2>Каталог клуба</h2>
+      <p>Все книги, которые мы уже обсудили или только планируем. Найдите нужную по названию или выберите жанр.</p>
+
+      <div class="catalog-controls">
+        <div class="search-field">
+          <label class="visually-hidden" for="book-search">Поиск по названию или автору</label>
+          <input id="book-search" type="search" placeholder="Поиск по названию или автору" autocomplete="off">
+        </div>
+        <div class="filters" id="genre-filters" role="group" aria-label="Фильтр по жанру">
+          <button class="filter-btn active" type="button" data-category="all" aria-pressed="true">Все</button>
+          <button class="filter-btn" type="button" data-category="роман" aria-pressed="false">Романы</button>
+          <button class="filter-btn" type="button" data-category="рассказ" aria-pressed="false">Рассказы</button>
+          <button class="filter-btn" type="button" data-category="поэзия" aria-pressed="false">Поэзия</button>
+          <button class="filter-btn" type="button" data-category="нон-фикшн" aria-pressed="false">Нон-фикшн</button>
+        </div>
+        <div class="sort-field">
+          <label for="book-sort">Сортировка</label>
+          <select id="book-sort">
+            <option value="title-asc">Название: А–Я</option>
+            <option value="title-desc">Название: Я–А</option>
+            <option value="year-desc">Год: сначала новые</option>
+            <option value="year-asc">Год: сначала старые</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="catalog-status" id="catalog-status" role="status">Загрузка…</p>
+      <div class="book-grid" id="books-grid"></div>
+    </section>
+
+    <section class="container section">
+      <h2>План чтения</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Три встречи одного читательского цикла</caption>
+          <thead><tr><th scope="col">Встреча</th><th scope="col">Что читаем</th><th scope="col">Что подготовить</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Первая</th><td>«Маленький принц», главы 1–9</td><td>Первое впечатление</td></tr>
+            <tr><th scope="row">Вторая</th><td>«Маленький принц», главы 10–27</td><td>Любимый эпизод</td></tr>
+            <tr><th scope="row">Третья</th><td>Два рассказа Чехова</td><td>Сравнение героев</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="container section">
+      <h2>Как мы обсуждаем книги</h2>
+      <p>Прежде чем прийти на встречу, загляните на страницу о клубе: там наши правила общения и знакомство с командой.</p>
+      <a class="button" href="club.html#rules">Правила клуба</a>
+      <p class="small">Не перебиваем, предупреждаем о спойлерах и критикуем мысль, а не человека.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-columns">
+      <div>
+        <h2>Переплёт</h2>
+        <p>Учебный проект книжного клуба.</p>
+        <address><a href="mailto:club@example.com">club@example.com</a><br>Онлайн, по субботам</address>
+      </div>
+      <nav aria-label="Ссылки в подвале">
+        <h2>Страницы</h2>
+        <a href="index.html">Главная</a>
+        <a href="books.html">Книги</a>
+        <a href="club.html">О клубе</a>
+        <a href="meetings.html">Встречи</a>
+      </nav>
+      <div>
+        <h2>Социальные сети</h2>
+        <a href="https://telegram.org/">Telegram</a>
+        <a href="https://vk.com/">ВКонтакте</a>
+        <p>Пока ссылки ведут на сами платформы.</p>
+      </div>
+    </div>
+    <p class="container copyright">© 2026 Переплёт · Сделано Аманом, Тургуном, Даулетом и Миланой</p>
+  </footer>
+</body>
+</html>

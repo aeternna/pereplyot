@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О клубе — Переплёт</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/club.js" defer></script>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-row">
+      <a class="logo" href="index.html">Переплёт<span>книжный клуб</span></a>
+      <nav class="menu" id="main-menu" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="books.html">Книги</a>
+        <a href="club.html" class="active" aria-current="page">О клубе</a>
+        <a href="meetings.html">Встречи</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-text">Тёмная тема</span>
+        </button>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню">
+          <span class="burger-icon" aria-hidden="true">☰</span>
+          <span class="burger-text">Меню</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-title">
+      <p class="eyebrow">Знакомство</p>
+      <h1>О нашем клубе</h1>
+    </div>
+
+    <section class="container section story">
+      <div>
+        <h2>Читаем в своём темпе</h2>
+        <p>Мы придумали «Переплёт» как место для разговоров о книгах между занятиями. Не всегда получается прочитать много, зато почти всегда есть что обсудить.</p>
+        <p>Здесь не нужно угадывать правильную мысль автора. Можно не соглашаться, задавать простые вопросы и менять своё мнение.</p>
+      </div>
+      <aside class="rules" id="rules">
+        <h3>О чём договорились</h3>
+        <ul>
+          <li>Не перебиваем друг друга.</li>
+          <li>Предупреждаем о спойлерах.</li>
+          <li>Критикуем мысль, а не человека.</li>
+        </ul>
+        <blockquote>«Мне не понравилось» — тоже хорошее начало разговора.</blockquote>
+      </aside>
+    </section>
+
+    <section class="container section">
+      <h2>Четыре участника — четыре задачи</h2>
+      <p>Нажмите на карточку участника, чтобы узнать, за что он отвечает.</p>
+      <div class="team">
+        <article class="person" tabindex="0" role="button" aria-haspopup="dialog" data-member="aman">
+          <span class="number">01</span>
+          <h3>Аман</h3>
+          <p>Главная: меню и оформление сайта.</p>
+        </article>
+        <article class="person" tabindex="0" role="button" aria-haspopup="dialog" data-member="turgun">
+          <span class="number">02</span>
+          <h3>Тургун</h3>
+          <p>Книги: каталог из данных и сортировка.</p>
+        </article>
+        <article class="person" tabindex="0" role="button" aria-haspopup="dialog" data-member="daulet">
+          <span class="number">03</span>
+          <h3>Даулет</h3>
+          <p>О клубе: окно с деталями и вопросы.</p>
+        </article>
+        <article class="person" tabindex="0" role="button" aria-haspopup="dialog" data-member="milana">
+          <span class="number">04</span>
+          <h3>Милана</h3>
+          <p>Встречи: запись и счётчик символов.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2>Вопросы о клубе</h2>
+      <p>Собранные ответы на то, что чаще всего спрашивают перед первой встречей.</p>
+      <div class="accordion" id="club-accordion">
+        <div class="accordion-item">
+          <button class="accordion-btn" type="button" aria-expanded="true" aria-controls="answer-1">Как выбираем книгу для встречи?</button>
+          <div class="accordion-panel" id="answer-1">
+            <p>В конце каждой встречи предлагаем по одной книге и коротко объясняем, почему её стоит прочитать. Выбираем ту, которая набрала больше голосов.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" type="button" aria-expanded="false" aria-controls="answer-2">Что делать, если не успел дочитать?</button>
+          <div class="accordion-panel" id="answer-2" hidden>
+            <p>Приходите. Скажите, до какой главы дошли, — остальные предупредят о спойлерах и обсудят то, что вы уже прочитали.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" type="button" aria-expanded="false" aria-controls="answer-3">Можно ли прийти без подготовки?</button>
+          <div class="accordion-panel" id="answer-3" hidden>
+            <p>Да. Достаточно одного вопроса к тексту или любимого эпизода. Формальных рецензий и оценок у нас нет.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-btn" type="button" aria-expanded="false" aria-controls="answer-4">Нужно ли платить за участие?</button>
+          <div class="accordion-panel" id="answer-4" hidden>
+            <p>Нет. Это учебный проект и открытый клуб: участие бесплатное, нужна только книга и желание разговаривать.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2>Хотите присоединиться?</h2>
+      <p>Загляните на страницу встреч: там написано, как всё проходит и что взять с собой.</p>
+      <a class="button" href="meetings.html#join">Записаться на встречу</a>
+    </section>
+  </main>
+
+  <div class="modal" id="member-modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text">
+      <button class="modal-close" type="button" aria-label="Закрыть окно">×</button>
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-columns">
+      <div>
+        <h2>Переплёт</h2>
+        <p>Учебный проект книжного клуба.</p>
+        <address><a href="mailto:club@example.com">club@example.com</a><br>Онлайн, по субботам</address>
+      </div>
+      <nav aria-label="Ссылки в подвале">
+        <h2>Страницы</h2>
+        <a href="index.html">Главная</a>
+        <a href="books.html">Книги</a>
+        <a href="club.html">О клубе</a>
+        <a href="meetings.html">Встречи</a>
+      </nav>
+      <div>
+        <h2>Социальные сети</h2>
+        <a href="https://telegram.org/">Telegram</a>
+        <a href="https://vk.com/">ВКонтакте</a>
+        <p>Пока ссылки ведут на сами платформы.</p>
+      </div>
+    </div>
+    <p class="container copyright">© 2026 Переплёт · Сделано Аманом, Тургуном, Даулетом и Миланой</p>
+  </footer>
+</body>
+</html>

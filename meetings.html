@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Встречи — Переплёт</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/meetings.js" defer></script>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-row">
+      <a class="logo" href="index.html">Переплёт<span>книжный клуб</span></a>
+      <nav class="menu" id="main-menu" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="books.html">Книги</a>
+        <a href="club.html">О клубе</a>
+        <a href="meetings.html" class="active" aria-current="page">Встречи</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-text">Тёмная тема</span>
+        </button>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню">
+          <span class="burger-icon" aria-hidden="true">☰</span>
+          <span class="burger-text">Меню</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-title">
+      <p class="eyebrow">Суббота с книгой</p>
+      <h1>Как устроены встречи</h1>
+    </div>
+
+    <section class="container section">
+      <h2>Один час вместе</h2>
+      <p>Пример онлайн-встречи. Время указано по Кызылорде.</p>
+
+      <ol class="timeline">
+        <li><time datetime="17:00">17:00</time><div><h3>Знакомимся</h3><p>Говорим пару слов о себе и делимся первым впечатлением от книги.</p></div></li>
+        <li><time datetime="17:10">17:10</time><div><h3>Обсуждаем</h3><p>Разбираем эпизоды и вопросы. Сначала выслушиваем тех, кто ещё не говорил.</p></div></li>
+        <li><time datetime="17:50">17:50</time><div><h3>Выбираем продолжение</h3><p>Подводим итоги и договариваемся, что прочитаем к следующей субботе.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="container section faq">
+      <div class="faq-title"><h2>Перед первой встречей</h2><p>Ответы на частые вопросы.</p></div>
+      <div class="questions">
+        <details><summary>Нужно дочитать книгу?</summary><p>Нет. Расскажите, до какого места дошли, чтобы остальные могли предупредить о спойлерах.</p></details>
+        <details><summary>Можно просто послушать?</summary><p>Да. Участвовать в разговоре можно тогда, когда захочется.</p></details>
+        <details><summary>Что взять с собой?</summary><p>Книгу или свои заметки. Для онлайн-встречи пригодятся наушники.</p></details>
+        <details><summary>Где ссылка на встречу?</summary><p>Это учебный макет: настоящие встречи пока не проводятся. Контакты в подвале приведены для примера.</p></details>
+      </div>
+    </section>
+
+    <section class="container section" id="join">
+      <h2>Записаться на встречу</h2>
+      <p>Заполните форму — и мы запишем вас на ближайшую субботу. Отправлять данные никуда не нужно, это учебный проект.</p>
+
+      <form class="join-form" id="join-form" novalidate>
+        <div class="field" id="field-name">
+          <label for="name">Имя</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+          <p class="error" id="name-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field" id="field-email">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="name@mail.kz">
+          <p class="error" id="email-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field" id="field-date">
+          <label for="date">Дата встречи</label>
+          <input id="date" name="date" type="date">
+          <p class="error" id="date-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field" id="field-guests">
+          <label for="guests">Сколько вас будет (1–10)</label>
+          <input id="guests" name="guests" type="number" min="1" max="10" step="1" value="1">
+          <p class="error" id="guests-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field" id="field-message">
+          <label for="message">Что хотите обсудить (необязательно)</label>
+          <textarea id="message" name="message" maxlength="300" rows="4" placeholder="Например: хочу поговорить о финале книги"></textarea>
+          <p class="counter" id="message-counter">0 / 300</p>
+          <p class="error" id="message-error" aria-live="polite"></p>
+        </div>
+
+        <p class="form-success" id="form-success" role="status" hidden></p>
+        <button class="button" type="submit">Отправить заявку</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-columns">
+      <div>
+        <h2>Переплёт</h2>
+        <p>Учебный проект книжного клуба.</p>
+        <address><a href="mailto:club@example.com">club@example.com</a><br>Онлайн, по субботам</address>
+      </div>
+      <nav aria-label="Ссылки в подвале">
+        <h2>Страницы</h2>
+        <a href="index.html">Главная</a>
+        <a href="books.html">Книги</a>
+        <a href="club.html">О клубе</a>
+        <a href="meetings.html">Встречи</a>
+      </nav>
+      <div>
+        <h2>Социальные сети</h2>
+        <a href="https://telegram.org/">Telegram</a>
+        <a href="https://vk.com/">ВКонтакте</a>
+        <p>Пока ссылки ведут на сами платформы.</p>
+      </div>
+    </div>
+    <p class="container copyright">© 2026 Переплёт · Сделано Аманом, Тургуном, Даулетом и Миланой</p>
+  </footer>
+</body>
+</html>

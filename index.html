@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Главная — Переплёт</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="js/common.js" defer></script>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-row">
+      <a class="logo" href="index.html">Переплёт<span>книжный клуб</span></a>
+      <nav class="menu" id="main-menu" aria-label="Основная навигация">
+        <a href="index.html" class="active" aria-current="page">Главная</a>
+        <a href="books.html">Книги</a>
+        <a href="club.html">О клубе</a>
+        <a href="meetings.html">Встречи</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-text">Тёмная тема</span>
+        </button>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню">
+          <span class="burger-icon" aria-hidden="true">☰</span>
+          <span class="burger-text">Меню</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Студенческий книжный клуб</p>
+        <h1>Прочитали?<br>Давайте обсудим.</h1>
+        <p class="hero-text">Собираемся по субботам, делимся заметками и выбираем следующую книгу. Можно прийти даже с недочитанной главой.</p>
+        <a class="button" href="meetings.html#join">Записаться на встречу</a>
+        <p class="small">Без оценок и обязательных рецензий</p>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2>На нашей полке</h2>
+      <div class="shelf">
+        <article class="featured">
+          <p class="eyebrow">Читаем сейчас</p>
+          <h3>Маленький принц</h3>
+          <p>Антуан де Сент-Экзюпери</p>
+          <p>Короткая история, к которой интересно вернуться уже после школы. Обсудим дружбу, привычки взрослых и любимые эпизоды.</p>
+          <a href="books.html#prince">О книге →</a>
+        </article>
+        <article class="shelf-note">
+          <h3>Что дальше?</h3>
+          <p>«Рассказы» Чехова. Начнём с «Хамелеона» и «Толстого и тонкого».</p>
+          <a href="books.html#chekhov">Посмотреть подборку →</a>
+        </article>
+        <article class="shelf-note">
+          <h3>Заметка на полях</h3>
+          <p>Сохраните одну цитату и один вопрос. Этого достаточно, чтобы начать разговор.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-columns">
+      <div>
+        <h2>Переплёт</h2>
+        <p>Учебный проект книжного клуба.</p>
+        <address><a href="mailto:club@example.com">club@example.com</a><br>Онлайн, по субботам</address>
+      </div>
+      <nav aria-label="Ссылки в подвале">
+        <h2>Страницы</h2>
+        <a href="index.html">Главная</a>
+        <a href="books.html">Книги</a>
+        <a href="club.html">О клубе</a>
+        <a href="meetings.html">Встречи</a>
+      </nav>
+      <div>
+        <h2>Социальные сети</h2>
+        <a href="https://telegram.org/">Telegram</a>
+        <a href="https://vk.com/">ВКонтакте</a>
+        <p>Пока ссылки ведут на сами платформы.</p>
+      </div>
+    </div>
+    <p class="container copyright">© 2026 Переплёт · Сделано Аманом, Тургуном, Даулетом и Миланой</p>
+  </footer>
+</body>
+</html>
