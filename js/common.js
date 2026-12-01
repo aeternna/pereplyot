@@ -18,3 +18,30 @@ if (burger && menu) {
     setMenuOpen(isOpen);
   });
 }
+
+// ===== Фича R2 (Аман): тёмная и светлая тема с запоминанием =====
+// Класс .dark на <body> переключает цвета. Выбор хранится в localStorage
+// и применяется на каждой странице при загрузке.
+const THEME_KEY = "pereplyot-theme";
+const themeButton = document.querySelector(".theme-toggle");
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.body.classList.toggle("dark", isDark);
+  if (themeButton) {
+    themeButton.querySelector(".theme-text").textContent = isDark ? "Светлая тема" : "Тёмная тема";
+    themeButton.querySelector(".theme-icon").textContent = isDark ? "☀" : "☾";
+    themeButton.setAttribute("aria-pressed", String(isDark));
+  }
+}
+
+const savedTheme = localStorage.getItem(THEME_KEY);
+applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+if (themeButton) {
+  themeButton.addEventListener("click", () => {
+    const nextTheme = document.body.classList.contains("dark") ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, nextTheme);
+    applyTheme(nextTheme);
+  });
+}
