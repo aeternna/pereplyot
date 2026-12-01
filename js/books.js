@@ -5,11 +5,13 @@ const grid = document.getElementById("books-grid");
 const statusLine = document.getElementById("catalog-status");
 const searchInput = document.getElementById("book-search");
 const filters = document.getElementById("genre-filters");
+const sortSelect = document.getElementById("book-sort");
 
 const catalogState = {
   books: [],
   category: "all",
-  query: ""
+  query: "",
+  sort: "title-asc"
 };
 
 // Загружает массив книг с сервера (GitHub Pages работает как сервер).
@@ -32,16 +34,32 @@ async function loadBooks() {
   }
 }
 
-// Возвращает книги, подходящие под поиск и жанр.
+// Возвращает книги, подходящие под поиск и жанр, уже отсортированные.
 function getVisibleBooks() {
   const query = catalogState.query.trim().toLowerCase();
 
-  return catalogState.books.filter((book) => {
+  const visible = catalogState.books.filter((book) => {
     const matchesCategory = catalogState.category === "all" || book.category === catalogState.category;
     const matchesQuery =
       book.title.toLowerCase().includes(query) || book.author.toLowerCase().includes(query);
     return matchesCategory && matchesQuery;
   });
+
+  return visible.sort(compareBooks);
+}
+
+// ===== Фича (Тургун): сортировка карточек по названию и по году =====
+function compareBooks(first, second) {
+  if (catalogState.sort === "year-desc") {
+    return second.year - first.year;
+  }
+  if (catalogState.sort === "year-asc") {
+    return first.year - second.year;
+  }
+  if (catalogState.sort === "title-desc") {
+    return second.title.localeCompare(first.title, "ru");
+  }
+  return first.title.localeCompare(second.title, "ru");
 }
 
 function createBookCard(book) {
@@ -116,6 +134,11 @@ if (grid && statusLine) {
       item.classList.toggle("active", isActive);
       item.setAttribute("aria-pressed", String(isActive));
     });
+    renderBooks();
+  });
+
+  sortSelect.addEventListener("change", () => {
+    catalogState.sort = sortSelect.value;
     renderBooks();
   });
 
