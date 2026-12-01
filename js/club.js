@@ -1,6 +1,6 @@
 // ===== Фича (Даулет): модальное окно с информацией об участнике =====
-// Клик по карточке участника открывает окно. Закрывается крестиком
-// и кликом по затемнённому фону.
+// Клик по карточке участника открывает окно. Закрывается крестиком,
+// кликом по затемнённому фону и клавишей Esc.
 const memberInfo = {
   aman: {
     title: "Аман — главная страница",
@@ -24,6 +24,7 @@ const modal = document.getElementById("member-modal");
 const modalTitle = document.getElementById("modal-title");
 const modalText = document.getElementById("modal-text");
 const modalClose = modal ? modal.querySelector(".modal-close") : null;
+let lastFocusedElement = null;
 
 function openMemberModal(memberKey) {
   const member = memberInfo[memberKey];
@@ -31,10 +32,14 @@ function openMemberModal(memberKey) {
     return;
   }
 
+  lastFocusedElement = document.activeElement;
   modalTitle.textContent = member.title;
   modalText.textContent = member.text;
   modal.hidden = false;
   document.body.classList.add("modal-open");
+  if (modalClose) {
+    modalClose.focus();
+  }
 }
 
 function closeMemberModal() {
@@ -44,6 +49,9 @@ function closeMemberModal() {
 
   modal.hidden = true;
   document.body.classList.remove("modal-open");
+  if (lastFocusedElement) {
+    lastFocusedElement.focus();
+  }
 }
 
 if (modal) {
@@ -51,8 +59,22 @@ if (modal) {
     card.addEventListener("click", () => {
       openMemberModal(card.dataset.member);
     });
+
+    // Карточка работает и с клавиатуры: Enter или пробел.
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openMemberModal(card.dataset.member);
+      }
+    });
   });
 
   modalClose.addEventListener("click", closeMemberModal);
   modal.querySelector(".modal-backdrop").addEventListener("click", closeMemberModal);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeMemberModal();
+    }
+  });
 }
