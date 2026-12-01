@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "serve",
+      "detail": "Локальный сервер для сайта (нужен из-за fetch из data/items.json)",
+      "type": "shell",
+      "command": "python -m http.server 8000 --bind 127.0.0.1",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "http",
+        "pattern": {
+          "regexp": "^$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Serving HTTP",
+          "endsPattern": "Serving HTTP"
+        }
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "close": true
+      }
+    }
+  ]
+}
