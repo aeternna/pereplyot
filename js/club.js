@@ -78,3 +78,32 @@ if (modal) {
     }
   });
 }
+
+// ===== Фича (Даулет): аккордеон с вопросами о клубе =====
+// Открывает один ответ и закрывает остальные.
+const accordionButtons = document.querySelectorAll(".accordion-btn");
+
+function closeAllAnswers() {
+  accordionButtons.forEach((button) => {
+    button.setAttribute("aria-expanded", "false");
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+    if (panel) {
+      panel.hidden = true;
+    }
+  });
+}
+
+accordionButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const wasOpen = button.getAttribute("aria-expanded") === "true";
+    closeAllAnswers();
+
+    if (!wasOpen) {
+      button.setAttribute("aria-expanded", "true");
+      const panel = document.getElementById(button.getAttribute("aria-controls"));
+      if (panel) {
+        panel.hidden = false;
+      }
+    }
+  });
+});
