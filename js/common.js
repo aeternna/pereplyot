@@ -1,5 +1,6 @@
 // ===== Фича R1 (Аман): бургер-меню =====
 // Кнопка .burger открывает и закрывает меню .menu на телефоне.
+// Ссылка внутри открытого меню закрывает его, чтобы не мешать переходу.
 const burger = document.querySelector(".burger");
 const menu = document.querySelector("#main-menu");
 
@@ -16,6 +17,18 @@ if (burger && menu) {
   burger.addEventListener("click", () => {
     const isOpen = !menu.classList.contains("open");
     setMenuOpen(isOpen);
+  });
+
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a")) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      setMenuOpen(false);
+    }
   });
 }
 
