@@ -6,8 +6,9 @@
   "configurations": [
     {
       "name": "Открыть сайт (localhost:8000)",
-      "type": "pwa-chrome",
+      "type": "pwa-msedge",
       "request": "launch",
+      "runtimeExecutable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
       "url": "http://localhost:8000",
       "webRoot": "${workspaceFolder}",
       "preLaunchTask": "serve",
@@ -15,8 +16,9 @@
     },
     {
       "name": "Открыть текущую страницу (localhost:8000)",
-      "type": "pwa-chrome",
+      "type": "pwa-msedge",
       "request": "launch",
+      "runtimeExecutable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
       "url": "http://localhost:8000/${relativeFile}",
       "webRoot": "${workspaceFolder}",
       "preLaunchTask": "serve",

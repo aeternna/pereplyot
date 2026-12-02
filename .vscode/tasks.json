@@ -5,7 +5,7 @@
       "label": "serve",
       "detail": "Локальный сервер для сайта (нужен из-за fetch из data/items.json)",
       "type": "shell",
-      "command": "python -m http.server 8000 --bind 127.0.0.1",
+      "command": "python -m http.server 8000 --bind 0.0.0.0",
       "isBackground": true,
       "problemMatcher": {
         "owner": "http",
