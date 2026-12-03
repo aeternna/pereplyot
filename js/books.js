@@ -1,4 +1,4 @@
-// ===== Фича R3 + бонус (Тургун): карточки книг из данных и поиск по жанру =====
+// ===== Фича R3 + бонус (Аман): карточки книг из данных и поиск по жанру =====
 // Блок «Каталог клуба» не написан в HTML: карточки создаются в JavaScript
 // из файла data/items.json, который загружается через fetch и async/await.
 const grid = document.getElementById("books-grid");
@@ -48,7 +48,7 @@ function getVisibleBooks() {
   return visible.sort(compareBooks);
 }
 
-// ===== Фича (Тургун): сортировка карточек по названию и по году =====
+// ===== Фича (Аман): сортировка карточек по названию и по году =====
 function compareBooks(first, second) {
   if (catalogState.sort === "year-desc") {
     return second.year - first.year;
