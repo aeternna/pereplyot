@@ -113,6 +113,27 @@
     </section>
   </main>
 
+  <div class="modal" id="book-modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-box book-modal-box" role="dialog" aria-modal="true" aria-labelledby="book-modal-title">
+      <button class="modal-close" type="button" aria-label="Закрыть окно">×</button>
+      <div class="book-modal-layout">
+        <img class="book-modal-cover" id="book-modal-cover" alt="">
+        <div class="book-modal-body">
+          <p class="book-modal-meta" id="book-modal-meta"></p>
+          <h2 id="book-modal-title"></h2>
+          <p class="book-modal-author" id="book-modal-author"></p>
+          <p id="book-modal-note"></p>
+          <p class="book-modal-excerpt" id="book-modal-excerpt" hidden></p>
+          <div class="book-modal-actions">
+            <button class="button" type="button" id="book-modal-excerpt-btn">Читать отрывок</button>
+            <a class="button button-outline" id="book-modal-link" href="#" target="_blank" rel="noopener">О книге в Википедии</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer class="footer">
     <div class="container footer-columns">
       <div>

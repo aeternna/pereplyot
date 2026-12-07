@@ -62,16 +62,44 @@ function compareBooks(first, second) {
   return first.title.localeCompare(second.title, "ru");
 }
 
+// Маленький бейдж на обложке: «Читаем сейчас», «Редкое издание».
+function createBadge(text, extraClass) {
+  const badge = document.createElement("span");
+  badge.className = extraClass ? "book-badge " + extraClass : "book-badge";
+  badge.textContent = text;
+  return badge;
+}
+
 function createBookCard(book) {
   const card = document.createElement("article");
   card.className = "book-card";
+  card.tabIndex = 0;
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-haspopup", "dialog");
+  card.dataset.id = book.id;
 
   const cover = document.createElement("div");
   cover.className = "book-card-cover";
-  if (book.coverClass) {
-    cover.classList.add(book.coverClass);
+
+  const image = document.createElement("img");
+  image.src = book.image;
+  image.alt = "Обложка книги «" + book.title + "» — " + book.author;
+  image.loading = "lazy";
+  image.width = 400;
+  image.height = 600;
+  cover.appendChild(image);
+
+  if (book.current || book.limited) {
+    const badges = document.createElement("div");
+    badges.className = "book-badges";
+    if (book.current) {
+      badges.appendChild(createBadge("Читаем сейчас", ""));
+    }
+    if (book.limited) {
+      badges.appendChild(createBadge("Редкое издание", "book-badge-limited"));
+    }
+    cover.appendChild(badges);
   }
-  cover.textContent = book.cover;
 
   const body = document.createElement("div");
   body.className = "book-card-body";
@@ -91,7 +119,11 @@ function createBookCard(book) {
   note.className = "book-card-note";
   note.textContent = book.note;
 
-  body.append(title, author, meta, note);
+  const more = document.createElement("span");
+  more.className = "book-card-more";
+  more.textContent = "Подробнее";
+
+  body.append(title, author, meta, note, more);
   card.append(cover, body);
   return card;
 }
@@ -113,6 +145,74 @@ function renderBooks() {
   statusLine.textContent = "Найдено книг: " + books.length;
   books.forEach((book) => {
     grid.appendChild(createBookCard(book));
+  });
+}
+
+// ===== Окно книги: обложка, описание, отрывок и ссылка на Википедию =====
+const bookModal = document.getElementById("book-modal");
+const modalCover = document.getElementById("book-modal-cover");
+const modalMeta = document.getElementById("book-modal-meta");
+const modalTitle = document.getElementById("book-modal-title");
+const modalAuthor = document.getElementById("book-modal-author");
+const modalNote = document.getElementById("book-modal-note");
+const modalExcerpt = document.getElementById("book-modal-excerpt");
+const modalExcerptButton = document.getElementById("book-modal-excerpt-btn");
+const modalLink = document.getElementById("book-modal-link");
+const modalClose = bookModal ? bookModal.querySelector(".modal-close") : null;
+let lastFocusedElement = null;
+
+function openBookModal(bookId) {
+  const book = catalogState.books.find((item) => item.id === bookId);
+  if (!bookModal || !book) {
+    return;
+  }
+
+  lastFocusedElement = document.activeElement;
+  modalCover.src = book.image;
+  modalCover.alt = "Обложка книги «" + book.title + "» — " + book.author;
+  modalMeta.textContent = book.category + " · " + book.year;
+  modalTitle.textContent = book.title;
+  modalAuthor.textContent = book.author;
+  modalNote.textContent = book.note;
+  modalExcerpt.textContent = book.excerpt || "";
+  modalExcerpt.hidden = true;
+  modalExcerptButton.hidden = !book.excerpt;
+  modalExcerptButton.textContent = "Читать отрывок";
+  modalLink.href = book.link || "#";
+  modalLink.hidden = !book.link;
+  bookModal.hidden = false;
+  document.body.classList.add("modal-open");
+  if (modalClose) {
+    modalClose.focus();
+  }
+}
+
+function closeBookModal() {
+  if (!bookModal || bookModal.hidden) {
+    return;
+  }
+
+  bookModal.hidden = true;
+  document.body.classList.remove("modal-open");
+  if (lastFocusedElement) {
+    lastFocusedElement.focus();
+  }
+}
+
+if (bookModal) {
+  modalClose.addEventListener("click", closeBookModal);
+  bookModal.querySelector(".modal-backdrop").addEventListener("click", closeBookModal);
+
+  modalExcerptButton.addEventListener("click", () => {
+    const isOpen = !modalExcerpt.hidden;
+    modalExcerpt.hidden = isOpen;
+    modalExcerptButton.textContent = isOpen ? "Читать отрывок" : "Свернуть отрывок";
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeBookModal();
+    }
   });
 }
 
@@ -140,6 +240,26 @@ if (grid && statusLine) {
   sortSelect.addEventListener("change", () => {
     catalogState.sort = sortSelect.value;
     renderBooks();
+  });
+
+  // Клик или Enter/пробел по карточке открывает окно книги.
+  grid.addEventListener("click", (event) => {
+    const card = event.target.closest(".book-card");
+    if (card) {
+      openBookModal(Number(card.dataset.id));
+    }
+  });
+
+  grid.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") {
+      return;
+    }
+    const card = event.target.closest(".book-card");
+    if (!card) {
+      return;
+    }
+    event.preventDefault();
+    openBookModal(Number(card.dataset.id));
   });
 
   loadBooks();
