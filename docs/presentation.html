@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Переплёт — итоговый проект</title>
+  <style>
+    @page { size: 13.333in 7.5in; margin: 0; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #203e31;
+      background: #faf8f3;
+    }
+    .slide {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      padding: 64px 80px;
+      overflow: hidden;
+      page-break-after: always;
+      background: #faf8f3;
+    }
+    .slide:last-child { page-break-after: auto; }
+    h1 {
+      margin: 0 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 64px;
+      line-height: 1.1;
+    }
+    h2 {
+      margin: 0 0 28px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 44px;
+      line-height: 1.15;
+    }
+    h3 { margin: 0 0 10px; font-size: 24px; }
+    p, li { font-size: 24px; line-height: 1.45; }
+    p { margin: 0 0 16px; }
+    ul { margin: 0; padding-left: 28px; }
+    li { margin-bottom: 12px; }
+    .eyebrow {
+      margin-bottom: 14px;
+      font-size: 16px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #54645c;
+    }
+    .accent { color: #285b49; }
+    .muted { color: #54645c; }
+    .row { display: flex; gap: 48px; }
+    .col { flex: 1; min-width: 0; }
+    .cards { display: flex; gap: 20px; }
+    .card {
+      flex: 1;
+      padding: 22px 24px;
+      background: #fff;
+      border: 1px solid #d8ded5;
+      border-radius: 12px;
+      border-top: 4px solid #285b49;
+    }
+    .card h3 { font-size: 20px; }
+    .card p { font-size: 18px; margin: 0; }
+    .tag {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: #e7eee6;
+      font-size: 15px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 20px;
+    }
+    th, td {
+      padding: 12px 16px;
+      border: 1px solid #d8ded5;
+      text-align: left;
+    }
+    thead { background: #e7eee6; }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.9em;
+      color: #1b4033;
+    }
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #203e31;
+      color: #fff;
+    }
+    .cover h1 { font-size: 84px; }
+    .cover .eyebrow { color: #b9d3c3; }
+    .cover .muted { color: #cfe0d6; }
+    .cover .rule {
+      width: 140px;
+      height: 3px;
+      margin: 28px 0;
+      background: #d8b26a;
+    }
+    .footer {
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      bottom: 34px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #7d8f85;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="slide cover">
+    <p class="eyebrow">CSS 2001 · Fundamentals of Web Technologies</p>
+    <h1>Переплёт</h1>
+    <p style="font-size: 30px; margin: 0;">Книжный клуб, который ожил: сайт, сервер и база данных</p>
+    <div class="rule"></div>
+    <p class="muted" style="font-size: 22px; margin: 0;">Аман · Тургун · Даулет · Милана</p>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">01 · Идея</p>
+    <h2>Клуб, где книги обсуждают, а не сдают</h2>
+    <div class="row">
+      <div class="col">
+        <p><strong>Для кого:</strong> студенты, которые читают в своём темпе и хотят обсудить прочитанное.</p>
+        <p><strong>Что внутри:</strong> каталог книг, правила клуба, расписание встреч и запись на встречу.</p>
+        <p><strong>Что изменилось:</strong> в Midterm 2 сайт стал интерактивным, в итоговом проекте у него появились собственные сервер и база данных.</p>
+      </div>
+      <div class="col">
+        <div class="cards" style="flex-direction: column;">
+          <div class="card"><h3>Каталог</h3><p>12 книг из PostgreSQL, поиск, жанры, сортировка.</p></div>
+          <div class="card"><h3>Запись</h3><p>Форма проверяется в браузере и на сервере, заявка сохраняется в базе.</p></div>
+          <div class="card"><h3>Админка</h3><p>Заявки, добавление и удаление книг без перезагрузки.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">02 · Демо</p>
+    <h2>Что покажем за две с половиной минуты</h2>
+    <ul>
+      <li>Каталог загружается из базы: <code>GET /api/books</code>, видны «Загрузка…» и сообщение при ошибке.</li>
+      <li>Поиск, фильтр по жанру и сортировка продолжают работать на данных из БД.</li>
+      <li>Форма: сначала неверный ввод — ошибка у поля; затем верный — заявка сохранена.</li>
+      <li>Админка: новая заявка в списке, добавляем книгу — она появляется на сайте, удаляем — исчезает.</li>
+      <li>Перезапускаем сервер: данные на месте, потому что они в PostgreSQL.</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">03 · Под капотом</p>
+    <h2>Пять маршрутов и две таблицы</h2>
+    <div class="row">
+      <div class="col">
+        <table>
+          <tr><th>Метод</th><th>Маршрут</th></tr>
+          <tr><td>GET</td><td><code>/api/books</code></td></tr>
+          <tr><td>POST</td><td><code>/api/books</code></td></tr>
+          <tr><td>DELETE</td><td><code>/api/books/:id</code></td></tr>
+          <tr><td>POST</td><td><code>/api/bookings</code></td></tr>
+          <tr><td>GET</td><td><code>/api/bookings</code></td></tr>
+        </table>
+      </div>
+      <div class="col">
+        <p><strong>books</strong> — каталог: <code>id, title, author, category, year, image, note, excerpt, link, is_current, is_limited</code>.</p>
+        <p><strong>bookings</strong> — заявки: <code>id, name, email, meeting_date, guests, message, created_at</code>.</p>
+        <p class="muted">Запросы с данными посетителя — только через <code>$1…$5</code>. Пароль базы — в <code>.env</code>, которого нет в git.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <p class="eyebrow">04 · Итог</p>
+    <h2>Что исправили и чему научились</h2>
+    <div class="row">
+      <div class="col">
+        <p><strong>Замечаний по Midterm 1 и 2 не было</strong> — таблица Fixes в README содержит одну строку.</p>
+        <p>Дополнительно сами нашли баг: на 375px блок «На нашей полке» выезжал за экран. Исправили сетку и обложки.</p>
+        <p>Проверили 375px и 1280px, консоль без ошибок, служебные файлы сервер не отдаёт.</p>
+      </div>
+      <div class="col">
+        <p><strong>Чему научились:</strong></p>
+        <ul>
+          <li>связывать браузер с сервером через <code>fetch</code> и JSON;</li>
+          <li>проектировать таблицы и писать запросы с параметрами;</li>
+          <li>проверять данные дважды: в браузере и на сервере;</li>
+          <li>держать пароли вне репозитория.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted" style="position: absolute; bottom: 90px; font-size: 20px;">Спасибо! Вопросы — с удовольствием.</p>
+  </section>
+
+</body>
+</html>
