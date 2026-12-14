@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админка — Переплёт</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="js/common.js?v=4" defer></script>
+  <script src="js/admin.js?v=4" defer></script>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-row">
+      <a class="logo" href="index.html">Переплёт<span>книжный клуб</span></a>
+      <nav class="menu" id="main-menu" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="books.html">Книги</a>
+        <a href="club.html">О клубе</a>
+        <a href="meetings.html">Встречи</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-text">Тёмная тема</span>
+        </button>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню">
+          <span class="burger-icon" aria-hidden="true">☰</span>
+          <span class="burger-text">Меню</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-title">
+      <p class="eyebrow">Служебная страница</p>
+      <h1>Админка клуба</h1>
+      <p>Здесь видно заявки посетителей и можно управлять каталогом. Страница не входит в меню сайта.</p>
+    </div>
+
+    <section class="container section">
+      <h2>Заявки на встречи</h2>
+      <p class="catalog-status" id="bookings-status" role="status">Загрузка…</p>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th scope="col">Отправлена</th>
+              <th scope="col">Имя</th>
+              <th scope="col">Email</th>
+              <th scope="col">Встреча</th>
+              <th scope="col">Гостей</th>
+              <th scope="col">Сообщение</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2>Добавить книгу</h2>
+      <form class="join-form" id="book-form" novalidate>
+        <div class="field">
+          <label for="admin-title">Название</label>
+          <input id="admin-title" name="title" type="text" maxlength="200" placeholder="Например, Маленький принц">
+        </div>
+        <div class="field">
+          <label for="admin-author">Автор</label>
+          <input id="admin-author" name="author" type="text" maxlength="150" placeholder="Антуан де Сент-Экзюпери">
+        </div>
+        <div class="field">
+          <label for="admin-category">Жанр</label>
+          <select id="admin-category" name="category">
+            <option value="роман">роман</option>
+            <option value="рассказ">рассказ</option>
+            <option value="поэзия">поэзия</option>
+            <option value="нон-фикшн">нон-фикшн</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="admin-year">Год</label>
+          <input id="admin-year" name="year" type="number" min="1000" max="2100" step="1" value="2024">
+        </div>
+        <div class="field">
+          <label for="admin-image">Путь к обложке</label>
+          <input id="admin-image" name="image" type="text" maxlength="255" placeholder="images/covers/cover-01.svg">
+        </div>
+        <div class="field">
+          <label for="admin-note">Короткое описание</label>
+          <textarea id="admin-note" name="note" rows="2" placeholder="О чём книга и зачем её обсуждать"></textarea>
+        </div>
+        <div class="field">
+          <label for="admin-excerpt">Отрывок</label>
+          <textarea id="admin-excerpt" name="excerpt" rows="3" placeholder="Пара предложений для окна книги"></textarea>
+        </div>
+        <div class="field">
+          <label for="admin-link">Ссылка (например, Википедия)</label>
+          <input id="admin-link" name="link" type="url" maxlength="500" placeholder="https://ru.wikipedia.org/wiki/...">
+        </div>
+        <label class="checkbox-field">
+          <input id="admin-current" name="is_current" type="checkbox">
+          Читаем сейчас
+        </label>
+        <label class="checkbox-field">
+          <input id="admin-limited" name="is_limited" type="checkbox">
+          Редкое издание
+        </label>
+
+        <p class="form-error" id="book-form-error" role="alert" hidden></p>
+        <p class="form-success" id="book-form-status" role="status" hidden></p>
+        <div class="admin-actions">
+          <button class="button" type="submit">Добавить книгу</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="container section">
+      <h2>Каталог</h2>
+      <p class="catalog-status" id="books-status" role="status">Загрузка…</p>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Название</th>
+              <th scope="col">Автор</th>
+              <th scope="col">Жанр</th>
+              <th scope="col">Год</th>
+              <th scope="col">Действие</th>
+            </tr>
+          </thead>
+          <tbody id="books-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-columns">
+      <div>
+        <h2>Переплёт</h2>
+        <p>Учебный проект книжного клуба.</p>
+        <address><a href="mailto:club@example.com">club@example.com</a><br>Онлайн, по субботам</address>
+      </div>
+      <nav aria-label="Ссылки в подвале">
+        <h2>Страницы</h2>
+        <a href="index.html">Главная</a>
+        <a href="books.html">Книги</a>
+        <a href="club.html">О клубе</a>
+        <a href="meetings.html">Встречи</a>
+      </nav>
+      <div>
+        <h2>Социальные сети</h2>
+        <a href="https://telegram.org/">Telegram</a>
+        <a href="https://vk.com/">ВКонтакте</a>
+        <p>Пока ссылки ведут на сами платформы.</p>
+      </div>
+    </div>
+    <p class="container copyright">© 2026 Переплёт · Сделано Аманом, Тургуном, Даулетом и Миланой</p>
+  </footer>
+</body>
+</html>
