@@ -12,6 +12,16 @@ function todayValue() {
   return `${today.getFullYear()}-${month}-${day}`;
 }
 
+// Проверяет не только формат, но и что такая дата существует (нет 31 февраля).
+function isRealDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return false;
+  }
+  const [year, month, day] = value.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
+}
+
 // Проверка заявки на сервере: браузерную проверку можно обойти.
 function validateBooking(body) {
   const name = String(body.name ?? "").trim();
@@ -32,8 +42,8 @@ function validateBooking(body) {
   if (email.length > 150) {
     return { error: "Email не длиннее 150 символов." };
   }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(meetingDate)) {
-    return { error: "Укажите дату встречи в формате ГГГГ-ММ-ДД." };
+  if (!isRealDate(meetingDate)) {
+    return { error: "Укажите существующую дату встречи в формате ГГГГ-ММ-ДД." };
   }
   if (meetingDate < todayValue()) {
     return { error: "Дата встречи не может быть в прошлом." };

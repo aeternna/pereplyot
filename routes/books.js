@@ -33,6 +33,18 @@ function validateBook(body) {
   if (book.category === "") {
     return { error: "Укажите жанр." };
   }
+  if (book.category.length > 30) {
+    return { error: "Жанр не длиннее 30 символов." };
+  }
+  if (book.image && book.image.length > 255) {
+    return { error: "Путь к обложке не длиннее 255 символов." };
+  }
+  if (book.link && book.link.length > 500) {
+    return { error: "Ссылка не длиннее 500 символов." };
+  }
+  if (book.link && !/^https?:\/\//i.test(book.link)) {
+    return { error: "Ссылка должна начинаться с http:// или https://." };
+  }
   if (!Number.isInteger(book.year) || book.year < 1000 || book.year > 2100) {
     return { error: "Год должен быть целым числом от 1000 до 2100." };
   }

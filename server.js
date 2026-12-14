@@ -39,11 +39,15 @@ app.use((req, res) => {
 });
 
 app.use((error, req, res, next) => {
-  console.error("Необработанная ошибка:", error);
+  console.error("Ошибка запроса:", error);
+  // express.json() бросает SyntaxError на битый JSON — это ошибка клиента, а не сервера.
+  if (error instanceof SyntaxError && "body" in error) {
+    return res.status(400).json({ error: "Некорректный JSON в запросе." });
+  }
   res.status(500).json({ error: "Внутренняя ошибка сервера" });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, "127.0.0.1", () => {
   console.log(`Сайт: http://localhost:${PORT}`);
   console.log(`API книг: http://localhost:${PORT}/api/books`);
   console.log(`API заявок: http://localhost:${PORT}/api/bookings`);

@@ -1306,3 +1306,14 @@ body.dark .admin-form {
     margin: 0 0 16px;
   }
 }
+
+/* ---------- Таблицы админки ---------- */
+.table-wrap[hidden] {
+  display: none;
+}
+.admin-table tbody tr:hover {
+  background: #f4f8f2;
+}
+body.dark .admin-table tbody tr:hover {
+  background: #2c3630;
+}

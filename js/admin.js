@@ -2,6 +2,7 @@
 // Вся работа через API сервера, данные берутся из PostgreSQL.
 const bookingsBody = document.getElementById("bookings-body");
 const bookingsStatus = document.getElementById("bookings-status");
+const bookingsTable = bookingsBody.closest(".table-wrap");
 const booksBody = document.getElementById("books-body");
 const booksStatus = document.getElementById("books-status");
 const bookForm = document.getElementById("book-form");
@@ -26,10 +27,12 @@ async function loadBookings() {
     bookingsBody.textContent = "";
 
     if (bookings.length === 0) {
+      bookingsTable.hidden = true;
       bookingsStatus.textContent = "Заявок пока нет.";
       return;
     }
 
+    bookingsTable.hidden = false;
     bookingsStatus.textContent = "Всего заявок: " + bookings.length;
     bookings.forEach((booking) => {
       const row = document.createElement("tr");
