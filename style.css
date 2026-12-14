@@ -1317,3 +1317,79 @@ body.dark .admin-form {
 body.dark .admin-table tbody tr:hover {
   background: #2c3630;
 }
+
+/* ---------- Ближайшая встреча на главной ---------- */
+.meeting-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 32px;
+  align-items: center;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #d8ded5;
+  border-left: 6px solid #285b49;
+  border-radius: 14px;
+}
+.meeting-date {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 24px;
+  border-right: 1px solid #e3e8e0;
+}
+.meeting-day {
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #54645c;
+}
+.meeting-time {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 54px;
+  line-height: 1;
+  color: #285b49;
+}
+.meeting-zone {
+  font-size: 13px;
+  color: #54645c;
+}
+.meeting-info h2 {
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+.meeting-info p {
+  margin-bottom: 18px;
+}
+body.dark .meeting-card {
+  background: #232a26;
+  border-color: #3a453f;
+  border-left-color: #3f8a6b;
+}
+body.dark .meeting-date {
+  border-right-color: #3a453f;
+}
+body.dark .meeting-time {
+  color: #9fd3b8;
+}
+body.dark .meeting-day,
+body.dark .meeting-zone {
+  color: #a8b8ae;
+}
+@media (max-width: 768px) {
+  .meeting-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 24px;
+  }
+  .meeting-date {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 12px;
+    padding-right: 0;
+    border-right: 0;
+  }
+  .meeting-time {
+    font-size: 38px;
+  }
+}
