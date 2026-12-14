@@ -1286,3 +1286,23 @@ body.dark .admin-form {
     grid-column: auto;
   }
 }
+
+/* ---------- Книга месяца на главной ---------- */
+.featured {
+  position: relative;
+}
+.featured-cover {
+  float: right;
+  width: 152px;
+  height: auto;
+  margin: 0 0 18px 26px;
+  border-radius: 4px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+}
+@media (max-width: 768px) {
+  .featured-cover {
+    float: none;
+    width: 118px;
+    margin: 0 0 16px;
+  }
+}
