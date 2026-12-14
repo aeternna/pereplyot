@@ -391,11 +391,6 @@ details p {
 }
 
 @media (max-width: 1023px) {
-  .shelf {
-    display: flex;
-    flex-direction: row;
-    grid: none;
-  }
   .hero h1 {
     font-size: 50px;
   }
@@ -1407,4 +1402,88 @@ body.dark .meeting-zone {
 }
 .admin-toolbar .catalog-status {
   margin-bottom: 0;
+}
+
+/* ---------- Центрирование и единая ширина блоков ---------- */
+/* Обложка книги месяца — по центру по вертикали */
+.featured {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 28px;
+  position: relative;
+}
+.featured-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.featured-media {
+  flex: 0 0 170px;
+  display: flex;
+  justify-content: center;
+}
+.featured-cover {
+  float: none;
+  width: 100%;
+  max-width: 170px;
+  margin: 0;
+}
+
+/* Текст карточек каталога — по центру по горизонтали */
+.book-card-body {
+  text-align: center;
+}
+
+/* Основные блоки занимают всю ширину контейнера */
+.faq,
+.timeline,
+.accordion,
+.join-form,
+.admin-form {
+  max-width: none;
+}
+.faq-title {
+  text-align: left;
+}
+.join-form {
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 22px;
+}
+.join-form .field:nth-of-type(n + 5),
+.join-form .form-error,
+.join-form .form-success,
+.join-form .admin-actions,
+.join-form .button {
+  grid-column: 1 / -1;
+}
+.join-form > .button {
+  justify-self: start;
+}
+
+@media (max-width: 700px) {
+  .join-form {
+    grid-template-columns: 1fr;
+  }
+  .join-form .field:nth-of-type(n + 5) {
+    grid-column: auto;
+  }
+}
+@media (max-width: 768px) {
+  .featured {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .featured-media {
+    flex-basis: auto;
+    justify-content: flex-start;
+  }
+  .featured-cover {
+    width: 118px;
+    max-width: 118px;
+  }
+}
+
+/* Атрибут hidden должен скрывать элемент, даже если у класса есть display */
+[hidden] {
+  display: none !important;
 }
