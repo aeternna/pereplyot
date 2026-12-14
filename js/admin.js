@@ -165,5 +165,15 @@ bookForm.addEventListener("submit", async (event) => {
   }
 });
 
+// Кнопка «Обновить» перечитывает и заявки, и каталог.
+const refreshButton = document.getElementById("refresh-admin");
+if (refreshButton) {
+  refreshButton.addEventListener("click", async () => {
+    refreshButton.disabled = true;
+    await Promise.all([loadBookings(), loadBooks()]);
+    refreshButton.disabled = false;
+  });
+}
+
 loadBookings();
 loadBooks();
