@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Админка — Переплёт</title>
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#285b49">
   <meta name="description" content="Переплёт — студенческий книжный клуб: каталог книг, правила, встречи и запись на встречу.">
@@ -46,7 +46,10 @@
 
     <section class="container section">
       <h2>Заявки на встречи</h2>
-      <p class="catalog-status" id="bookings-status" role="status">Загрузка…</p>
+      <div class="admin-toolbar">
+        <p class="catalog-status" id="bookings-status" role="status">Загрузка…</p>
+        <button class="button button-outline button-small" type="button" id="refresh-admin">Обновить</button>
+      </div>
       <div class="table-wrap">
         <table class="admin-table">
           <thead>

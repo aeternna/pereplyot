@@ -1397,3 +1397,14 @@ body.dark .meeting-zone {
 .catalog-reset {
   margin-bottom: 16px;
 }
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.admin-toolbar .catalog-status {
+  margin-bottom: 0;
+}
