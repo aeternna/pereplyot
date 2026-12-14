@@ -6,6 +6,7 @@ const statusLine = document.getElementById("catalog-status");
 const searchInput = document.getElementById("book-search");
 const filters = document.getElementById("genre-filters");
 const sortSelect = document.getElementById("book-sort");
+const resetFilters = document.getElementById("reset-filters");
 
 const catalogState = {
   books: [],
@@ -159,6 +160,10 @@ function renderBooks() {
   grid.textContent = "";
   const books = getVisibleBooks();
 
+  if (resetFilters) {
+    resetFilters.hidden = books.length > 0;
+  }
+
   if (books.length === 0) {
     statusLine.textContent = "Ничего не найдено. Попробуйте другое название или жанр.";
     return;
@@ -283,6 +288,21 @@ if (grid && statusLine) {
     event.preventDefault();
     openBookModal(Number(card.dataset.id));
   });
+
+  if (resetFilters) {
+    resetFilters.addEventListener("click", () => {
+      catalogState.query = "";
+      catalogState.category = "all";
+      searchInput.value = "";
+      filters.querySelectorAll(".filter-btn").forEach((item) => {
+        const isActive = item.dataset.category === "all";
+        item.classList.toggle("active", isActive);
+        item.setAttribute("aria-pressed", String(isActive));
+      });
+      renderBooks();
+      searchInput.focus();
+    });
+  }
 
   loadBooks();
 }
