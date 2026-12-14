@@ -97,6 +97,30 @@
 Сайт надо открывать **через сервер**, а не двойным кликом по `index.html`:
 каталог и форма работают через API.
 
+## Публикация в интернете (Vercel + Neon)
+
+Сайт работает не только на localhost: сервер разворачивается на Vercel,
+а PostgreSQL — на Neon (бесплатный тариф).
+
+1. Создать базу на neon.tech (или Supabase / Vercel Postgres) и скопировать
+   строку подключения вида `postgresql://user:password@host/db?sslmode=require`.
+2. Применить схему и данные к облачной базе (один раз):
+
+   ```bash
+   psql "postgresql://..." -f database/schema.sql
+   psql "postgresql://..." -f database/seed.sql
+   ```
+
+3. Импортировать репозиторий в Vercel: **Add New → Project → Import**.
+   В настройках проекта добавить переменную окружения
+   **`DATABASE_URL`** со строкой подключения из шага 1.
+4. Deploy. Vercel сам отдаёт статические файлы и вызывает `api/index.js`
+   (Express) для `/api/*`; локальный `server.js` при этом не используется.
+5. Сайт доступен по адресу `https://<project>.vercel.app`, админка —
+   `https://<project>.vercel.app/admin.html`.
+
+Файлы для деплоя: `vercel.json` и `api/index.js`. Локальный запуск не изменился.
+
 ## API
 
 | Метод | Маршрут | Что делает | Ответ |

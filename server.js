@@ -47,8 +47,14 @@ app.use((error, req, res, next) => {
   res.status(500).json({ error: "Внутренняя ошибка сервера" });
 });
 
-app.listen(PORT, "127.0.0.1", () => {
-  console.log(`Сайт: http://localhost:${PORT}`);
-  console.log(`API книг: http://localhost:${PORT}/api/books`);
-  console.log(`API заявок: http://localhost:${PORT}/api/bookings`);
-});
+// Локальный запуск (node server.js / npm start). На Vercel сервер запускает
+// платформа, поэтому listen там не вызывается.
+if (require.main === module) {
+  app.listen(PORT, "127.0.0.1", () => {
+    console.log(`Сайт: http://localhost:${PORT}`);
+    console.log(`API книг: http://localhost:${PORT}/api/books`);
+    console.log(`API заявок: http://localhost:${PORT}/api/bookings`);
+  });
+}
+
+module.exports = app;
