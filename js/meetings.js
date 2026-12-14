@@ -118,9 +118,11 @@ if (form) {
       message: messageInput.value.trim()
     };
 
+    const submitLabel = submitButton.textContent;
     formError.hidden = true;
     successBox.hidden = true;
     submitButton.disabled = true;
+    submitButton.textContent = "Отправляем…";
 
     try {
       const response = await fetch("/api/bookings", {
@@ -140,6 +142,7 @@ if (form) {
         "Спасибо, " + booking.name + "! Заявка на " + booking.meeting_date +
         " сохранена. Ответ придёт на " + booking.email + ".";
       successBox.hidden = false;
+      successBox.focus();
       form.reset();
       updateCounter();
       dateInput.min = getTodayValue();
@@ -148,6 +151,7 @@ if (form) {
       formError.hidden = false;
     } finally {
       submitButton.disabled = false;
+      submitButton.textContent = submitLabel;
     }
   });
 
