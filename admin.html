@@ -4,11 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Админка — Переплёт</title>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="js/common.js?v=4" defer></script>
-  <script src="js/admin.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#285b49">
+  <meta name="description" content="Переплёт — студенческий книжный клуб: каталог книг, правила, встречи и запись на встречу.">
+  <script src="js/common.js?v=7" defer></script>
+  <script src="js/admin.js?v=7" defer></script>
 </head>
 <body>
+
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
 
   <header class="header">
     <div class="container header-row">
@@ -32,7 +37,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <div class="container page-title">
       <p class="eyebrow">Служебная страница</p>
       <h1>Админка клуба</h1>
@@ -61,7 +66,7 @@
 
     <section class="container section">
       <h2>Добавить книгу</h2>
-      <form class="join-form" id="book-form" novalidate>
+      <form class="join-form admin-form" id="book-form" novalidate>
         <div class="field">
           <label for="admin-title">Название</label>
           <input id="admin-title" name="title" type="text" maxlength="200" placeholder="Например, Маленький принц">

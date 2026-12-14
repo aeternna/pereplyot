@@ -275,29 +275,55 @@ blockquote {
 }
 
 .timeline {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 22px;
+  max-width: 780px;
+  margin: 0;
+  padding: 8px 0 8px 44px;
   list-style: none;
 }
 
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  background: #d8ded5;
+}
+
 .timeline li {
-  display: flex-end;
-  flex-direction: column;
-  width: 54%;
+  position: relative;
+  width: auto;
   padding: 20px 24px;
   border-left: 3px solid #285b49;
+  border-radius: 0 8px 8px 0;
   background: #e7eee6;
 }
 
-.timeline li:nth-child(even) {
-  align-self: flex-end;
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -36px;
+  top: 24px;
+  width: 12px;
+  height: 12px;
+  border: 3px solid #faf8f3;
+  border-radius: 50%;
+  background: #285b49;
 }
 
 .timeline time {
-  display: block;
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
   font-weight: bold;
-  margin-bottom: 12px;
 }
 .timeline p {
   margin-bottom: 0;
@@ -468,11 +494,11 @@ details p {
   .person {
     flex-basis: 100%;
   }
-  .timeline li {
-    width: 100%;
+  .timeline {
+    padding-left: 38px;
   }
-  .timeline li:nth-child(even) {
-    margin-left: 0;
+  .timeline li::before {
+    left: -31px;
   }
   .footer-columns {
     grid-template-columns: 1fr;
@@ -1134,5 +1160,129 @@ body.dark .modal-close {
   }
   .book-card {
     border-radius: 10px;
+  }
+}
+/* ---------- Полировка: читаемость, фокус, движение ---------- */
+html {
+  scroll-behavior: smooth;
+}
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 0 0 8px 8px;
+  background: #203e31;
+  color: #fff;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 0;
+  color: #fff;
+}
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #a36a31;
+  outline-offset: 2px;
+}
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  box-shadow: 0 1px 0 rgba(32, 62, 49, 0.06);
+}
+.button {
+  transition: background 0.2s, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(32, 62, 49, 0.16);
+}
+.button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+:target,
+#join,
+#rules,
+#prince,
+#chekhov {
+  scroll-margin-top: 108px;
+}
+.hero .eyebrow,
+.hero h1,
+.hero .hero-text,
+.hero .button,
+.hero .small {
+  animation: hero-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero h1 { animation-delay: 0.06s; }
+.hero .hero-text { animation-delay: 0.12s; }
+.hero .button { animation-delay: 0.18s; }
+.hero .small { animation-delay: 0.24s; }
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body.dark .timeline::before {
+  background: #3a453f;
+}
+body.dark .timeline li::before {
+  border-color: #1a1f1c;
+  background: #3f8a6b;
+}
+body.dark .timeline time {
+  background: #232a26;
+  color: #e6e3da;
+}
+/* ---------- Админка: форма в две колонки ---------- */
+.admin-form {
+  max-width: 900px;
+  padding: 26px;
+  border: 1px solid #d8ded5;
+  border-radius: 12px;
+  background: #fff;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 22px;
+}
+.admin-form .field:nth-of-type(n + 5),
+.admin-form .checkbox-field,
+.admin-form .form-error,
+.admin-form .form-success,
+.admin-form .admin-actions {
+  grid-column: 1 / -1;
+}
+.admin-form .field textarea {
+  min-height: 84px;
+}
+body.dark .admin-form {
+  background: #232a26;
+  border-color: #3a453f;
+}
+@media (max-width: 700px) {
+  .admin-form {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  .admin-form .field:nth-of-type(n + 5),
+  .admin-form .checkbox-field,
+  .admin-form .admin-actions {
+    grid-column: auto;
   }
 }
