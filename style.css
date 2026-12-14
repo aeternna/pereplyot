@@ -860,6 +860,7 @@ body.modal-open {
   font-weight: bold;
 }
 .field input,
+.field select,
 .field textarea {
   width: 100%;
   padding: 12px 14px;
@@ -874,11 +875,13 @@ body.modal-open {
   resize: vertical;
 }
 .field input:focus,
+.field select:focus,
 .field textarea:focus {
   outline: 2px solid #285b49;
   outline-offset: 1px;
 }
 .field.invalid input,
+.field.invalid select,
 .field.invalid textarea {
   border-color: #b4452f;
   background: #fdf1ee;
@@ -908,6 +911,46 @@ body.modal-open {
 }
 .form-success[hidden] {
   display: none;
+}
+.form-error {
+  margin: 0;
+  padding: 14px 16px;
+  background: #fdf1ee;
+  border-left: 4px solid #b4452f;
+  border-radius: 4px;
+  color: #b4452f;
+}
+.form-error[hidden] {
+  display: none;
+}
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.button-danger {
+  background: #b4452f;
+}
+.button-danger:hover {
+  background: #8f3323;
+}
+.button-small {
+  padding: 7px 12px;
+  font-size: 14px;
+}
+.admin-table td,
+.admin-table th {
+  vertical-align: top;
 }
 
 /* ---------- Тёмная тема (класс .dark на <body>) ---------- */
@@ -1022,6 +1065,7 @@ body.dark .search-field input,
 body.dark .sort-field select,
 body.dark .filter-btn,
 body.dark .field input,
+body.dark .field select,
 body.dark .field textarea {
   background: #232a26;
   border-color: #4c5b53;
@@ -1050,6 +1094,11 @@ body.dark .field.invalid textarea {
 }
 body.dark .error,
 body.dark .counter.near-limit {
+  color: #f0a08f;
+}
+body.dark .form-error {
+  background: #3a2622;
+  border-left-color: #b4452f;
   color: #f0a08f;
 }
 body.dark .modal-close {

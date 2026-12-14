@@ -60,7 +60,8 @@ router.post("/", async (req, res) => {
     const { rows } = await pool.query(
       `INSERT INTO bookings (name, email, meeting_date, guests, message)
        VALUES ($1, $2, $3, $4, $5)
-       RETURNING id, name, email, meeting_date, guests, message, created_at`,
+       RETURNING id, name, email, to_char(meeting_date, 'YYYY-MM-DD') AS meeting_date,
+                 guests, message, to_char(created_at, 'DD.MM.YYYY HH24:MI') AS created_at`,
       [booking.name, booking.email, booking.meetingDate, booking.guests, booking.message]
     );
     res.status(201).json(rows[0]);
@@ -74,7 +75,7 @@ router.post("/", async (req, res) => {
 router.get("/", async (req, res) => {
   try {
     const { rows } = await pool.query(
-      "SELECT id, name, email, meeting_date, guests, message, created_at FROM bookings ORDER BY created_at DESC, id DESC"
+      "SELECT id, name, email, to_char(meeting_date, 'YYYY-MM-DD') AS meeting_date, guests, message, to_char(created_at, 'DD.MM.YYYY HH24:MI') AS created_at FROM bookings ORDER BY created_at DESC, id DESC"
     );
     res.json(rows);
   } catch (error) {

@@ -14,6 +14,32 @@ const catalogState = {
   sort: "title-asc"
 };
 
+// На GitHub Pages сервера нет, поэтому для опубликованного демо-сайта
+// оставляем запасной статический файл. Локально данные всегда из API.
+async function requestBooks() {
+  try {
+    const response = await fetch("/api/books");
+    if (!response.ok) {
+      throw new Error("Сервер ответил кодом " + response.status);
+    }
+    return await response.json();
+  } catch (error) {
+    if (!window.location.hostname.endsWith("github.io")) {
+      throw error;
+    }
+    const fallback = await fetch("data/items.json");
+    if (!fallback.ok) {
+      throw error;
+    }
+    const rows = await fallback.json();
+    return rows.map((row) => ({
+      ...row,
+      is_current: row.is_current ?? row.current,
+      is_limited: row.is_limited ?? row.limited
+    }));
+  }
+}
+
 // Загружает массив книг с сервера (GitHub Pages работает как сервер).
 async function loadBooks() {
   if (!grid || !statusLine) {
@@ -21,15 +47,11 @@ async function loadBooks() {
   }
 
   try {
-    const response = await fetch("data/items.json");
-    if (!response.ok) {
-      throw new Error("Сервер ответил кодом " + response.status);
-    }
-    catalogState.books = await response.json();
+    catalogState.books = await requestBooks();
     statusLine.textContent = "";
     renderBooks();
   } catch (error) {
-    statusLine.textContent = "Не удалось загрузить каталог. Откройте сайт через локальный сервер или GitHub Pages.";
+    statusLine.textContent = "Не удалось загрузить каталог. Проверьте, что сервер запущен: node server.js.";
     console.warn("Каталог не загружен:", error);
   }
 }
@@ -89,13 +111,13 @@ function createBookCard(book) {
   image.height = 600;
   cover.appendChild(image);
 
-  if (book.current || book.limited) {
+  if (book.is_current || book.is_limited) {
     const badges = document.createElement("div");
     badges.className = "book-badges";
-    if (book.current) {
+    if (book.is_current) {
       badges.appendChild(createBadge("Читаем сейчас", ""));
     }
-    if (book.limited) {
+    if (book.is_limited) {
       badges.appendChild(createBadge("Редкое издание", "book-badge-limited"));
     }
     cover.appendChild(badges);

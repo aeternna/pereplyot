@@ -10,6 +10,8 @@ if (form) {
   const guestsInput = document.getElementById("guests");
   const messageInput = document.getElementById("message");
   const successBox = document.getElementById("form-success");
+  const formError = document.getElementById("form-error");
+  const submitButton = form.querySelector('button[type="submit"]');
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   // Сегодняшняя дата в формате YYYY-MM-DD, чтобы нельзя было выбрать прошлое.
@@ -90,7 +92,7 @@ if (form) {
   dateInput.addEventListener("change", validateDate);
   guestsInput.addEventListener("input", validateGuests);
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const isNameValid = validateName();
@@ -100,6 +102,7 @@ if (form) {
 
     if (!(isNameValid && isEmailValid && isDateValid && isGuestsValid)) {
       successBox.hidden = true;
+      formError.hidden = true;
       const firstInvalid = form.querySelector("input[aria-invalid='true']");
       if (firstInvalid) {
         firstInvalid.focus();
@@ -107,13 +110,45 @@ if (form) {
       return;
     }
 
-    successBox.textContent =
-      "Спасибо, " + nameInput.value.trim() + "! Заявка на " + dateInput.value +
-      " принята. Ответ придёт на " + emailInput.value.trim() + ".";
-    successBox.hidden = false;
-    form.reset();
-    updateCounter();
-    dateInput.min = getTodayValue();
+    const booking = {
+      name: nameInput.value.trim(),
+      email: emailInput.value.trim(),
+      meeting_date: dateInput.value,
+      guests: Number(guestsInput.value),
+      message: messageInput.value.trim()
+    };
+
+    formError.hidden = true;
+    successBox.hidden = true;
+    submitButton.disabled = true;
+
+    try {
+      const response = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(booking)
+      });
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        formError.textContent = result.error || "Не удалось отправить заявку.";
+        formError.hidden = false;
+        return;
+      }
+
+      successBox.textContent =
+        "Спасибо, " + booking.name + "! Заявка на " + booking.meeting_date +
+        " сохранена. Ответ придёт на " + booking.email + ".";
+      successBox.hidden = false;
+      form.reset();
+      updateCounter();
+      dateInput.min = getTodayValue();
+    } catch (error) {
+      formError.textContent = "Сервер недоступен. Проверьте, что он запущен, и попробуйте снова.";
+      formError.hidden = false;
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 
   // ===== Фича (Милана): счётчик символов в поле сообщения =====
