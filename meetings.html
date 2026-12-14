@@ -71,37 +71,37 @@
       <form class="join-form" id="join-form" novalidate>
         <div class="field" id="field-name">
           <label for="name">Имя</label>
-          <input id="name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" aria-describedby="name-error">
           <p class="error" id="name-error" aria-live="polite"></p>
         </div>
 
         <div class="field" id="field-email">
           <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" placeholder="name@mail.kz">
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="name@mail.kz" aria-describedby="email-error">
           <p class="error" id="email-error" aria-live="polite"></p>
         </div>
 
         <div class="field" id="field-date">
           <label for="date">Дата встречи</label>
-          <input id="date" name="date" type="date">
+          <input id="date" name="date" type="date" aria-describedby="date-error">
           <p class="error" id="date-error" aria-live="polite"></p>
         </div>
 
         <div class="field" id="field-guests">
           <label for="guests">Сколько вас будет (1–10)</label>
-          <input id="guests" name="guests" type="number" min="1" max="10" step="1" value="1">
+          <input id="guests" name="guests" type="number" min="1" max="10" step="1" value="1" aria-describedby="guests-error">
           <p class="error" id="guests-error" aria-live="polite"></p>
         </div>
 
         <div class="field" id="field-message">
           <label for="message">Что хотите обсудить (необязательно)</label>
-          <textarea id="message" name="message" maxlength="300" rows="4" placeholder="Например: хочу поговорить о финале книги"></textarea>
+          <textarea id="message" name="message" maxlength="300" rows="4" placeholder="Например: хочу поговорить о финале книги" aria-describedby="message-counter message-error"></textarea>
           <p class="counter" id="message-counter">0 / 300</p>
           <p class="error" id="message-error" aria-live="polite"></p>
         </div>
 
         <p class="form-error" id="form-error" role="alert" hidden></p>
-        <p class="form-success" id="form-success" role="status" hidden></p>
+        <p class="form-success" id="form-success" role="status" tabindex="-1" hidden></p>
         <button class="button" type="submit">Отправить заявку</button>
       </form>
     </section>
